@@ -80,9 +80,25 @@ jobs:
           [ "${fail}" -eq 0 ] && echo "OK: modules valid"
           exit "${fail}"
 
-      - name: Test the freshness check
-        run: python3 scripts/check_codemaps.py --self-test
-
       - name: Lint Markdown
         run: npx --yes markdownlint-cli2 --config .markdownlint.yml "**/*.md"
+
+  self-test:
+    # Windows too: the freshness check once built paths with backslashes there.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Test the freshness check
+        run: python scripts/check_codemaps.py --self-test
+
+      - name: Test the private-term check
+        run: python scripts/check_private_terms.py --self-test
 ...
