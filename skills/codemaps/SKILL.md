@@ -141,7 +141,9 @@ After a structural change: a package, role, stack, module, project or component 
 
 A Renovate option moving between a repository's config and the global one counts too. Each module names the changes for its stack.
 
-Nothing enforces freshness. The `Last Updated` line is the only signal, and a stale date is a reason to verify rather than a failure.
+`scripts/check_codemaps.py` in this plugin checks two things. A backticked path in a map that `git ls-files` does not list fails the check.
+Files added, deleted or renamed since the maps' last commit that match a module's refresh globs are listed as stale, which is advisory unless `--strict` is passed.
+The `Last Updated` line still carries the date, and a stale date is a reason to verify rather than a failure.
 
 ## The read path
 
@@ -149,6 +151,7 @@ ECC reads no codemap automatically. A repository's `CLAUDE.md` carries the point
 
 > Read `docs/CODEMAPS/INDEX.md` before exploring an unfamiliar area.
 >
-> Refresh through the `codemaps:codemaps` skill ([pkloehn1/codemaps](https://github.com/pkloehn1/codemaps)) after a structural change and review the diff; nothing enforces freshness.
+> Refresh through the `codemaps:codemaps` skill ([pkloehn1/codemaps](https://github.com/pkloehn1/codemaps)) after a structural change and review the diff.
+> The plugin's `scripts/check_codemaps.py` reports dead paths and stale areas.
 
 A repository carries no copy of this skill of its own: a copy drifts.

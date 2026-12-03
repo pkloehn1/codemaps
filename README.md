@@ -58,6 +58,39 @@ Each area file has the same section shape, stays under a stated token budget, de
 
 The contract is [skills/codemaps/SKILL.md](skills/codemaps/SKILL.md); nothing restates it.
 
+## Keeping maps fresh
+
+`scripts/check_codemaps.py` reads a repository that uses this plugin and writes nothing. It needs Python 3 and git, and no packages.
+
+- **Dead paths.** Every backticked path in `docs/CODEMAPS/*.md` that has a slash or a file extension must be in `git ls-files`.
+  Each missing one is reported with its file and line, and the check exits 1.
+- **Stale.** The check finds the last commit that touched `docs/CODEMAPS/`.
+  It lists the files added, deleted or renamed since then that match a stack module's refresh globs, which each module keeps in a `globs` block under Refresh after.
+
+The stale check is advisory: it prints and exits 0. With `--strict` it exits 1.
+
+A repository with no `docs/CODEMAPS/` exits 0 with a message.
+
+The path check skips URLs, commands, globs, placeholders and absolute paths. A name with no slash passes when any tracked file has it.
+
+As a pre-commit hook, in the consumer's `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/pkloehn1/codemaps
+    rev: v0.0.0  # pin a release tag
+    hooks:
+      - id: codemaps-check
+```
+
+The hook runs on every commit. Pre-commit prints a hook's output only on failure, so the advisory stale list shows only beside a dead path.
+
+In CI, from a checkout of the repository with full history, and a checkout of this plugin:
+
+```bash
+python3 path/to/codemaps/scripts/check_codemaps.py --strict .
+```
+
 ## Stacks
 
 | Module | Stack |
