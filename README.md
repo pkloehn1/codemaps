@@ -72,6 +72,7 @@ The stale check is advisory: it prints and exits 0. With `--strict` it exits 1.
 A repository with no `docs/CODEMAPS/` exits 0 with a message.
 
 The path check skips URLs, commands, globs, placeholders and absolute paths. A name with no slash passes when any tracked file has it.
+A slash-free token counts as a path only when its extension is that of some tracked file, so `os.path` and `example.com` are ignored.
 
 As a pre-commit hook, in the consumer's `.pre-commit-config.yaml`:
 

@@ -18,7 +18,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 MAPS = "docs/CODEMAPS"
 MODULES = Path(__file__).resolve().parent.parent / "skills" / "codemaps" / "modules"
@@ -63,16 +63,25 @@ def module_globs() -> dict[str, list[re.Pattern[str]]]:
     return found
 
 
-def looks_like_path(t: str) -> bool:
-    """Slash or file extension; not a URL, command, glob, placeholder, absolute path or option."""
+def looks_like_path(t: str, exts: set[str]) -> bool:
+    """A slash, or an extension some tracked file has; not a URL, command, glob, placeholder, absolute path or option."""
     if re.search(r"\s|[*?\[\]{}<>$|;&=\\:@]", t) or t.startswith(("/", "-", "~", "#")):
         return False
-    return "/" in t or re.search(r"\.[A-Za-z][A-Za-z0-9]{0,3}\Z", t) is not None
+    if "/" in t:
+        return True
+    m = re.search(r"\.([A-Za-z][A-Za-z0-9]{0,3})\Z", t)
+    return m is not None and m.group(1).lower() in exts
+
+
+def tracked_dirs(tracked: set[str]) -> set[str]:
+    # PurePosixPath: git paths use "/", and Path would yield backslashes on Windows.
+    return {str(x) for t in tracked for x in PurePosixPath(t).parents} - {"."}
 
 
 def dead_paths(repo: Path) -> list[str]:
     tracked = set(git(repo, "ls-files", "-z").split("\0")) - {""}
-    dirs = {p for t in tracked for p in (str(x) for x in Path(t).parents) if p != "."}
+    dirs = tracked_dirs(tracked)
+    exts = {PurePosixPath(t).suffix[1:].lower() for t in tracked}
     names = {t.rsplit("/", 1)[-1] for t in tracked}
     bad = []
     for f in sorted((repo / MAPS).glob("*.md")):
@@ -83,7 +92,7 @@ def dead_paths(repo: Path) -> list[str]:
             if fenced:
                 continue
             for tok in re.findall(r"`([^`]+)`", line):
-                if not looks_like_path(tok):
+                if not looks_like_path(tok, exts):
                     continue
                 p = tok.removeprefix("./")
                 ok = p.rstrip("/") in dirs if p.endswith("/") else p in tracked or p in dirs or ("/" not in p and p in names)
@@ -187,6 +196,19 @@ class SelfTest(unittest.TestCase):
         self.write(f"{MAPS}/INDEX.md", "`roles/x/tasks/main.yml`, `roles/`, `git ls-files`, `https://e.example/a.b`, `*.yml`\n")
         self.commit("maps")
         self.assertEqual(self.run_check("--strict"), (0, "codemaps: no dead paths, nothing stale\n"))
+
+    def test_dirs_use_forward_slashes(self) -> None:
+        self.assertEqual(tracked_dirs({"roles/x/tasks/main.yml"}), {"roles", "roles/x", "roles/x/tasks"})
+
+    def test_only_tracked_extensions_count_as_paths(self) -> None:
+        self.write("a.md")
+        self.write(f"{MAPS}/INDEX.md", "`os.path` `example.com` `a.md` `missing.md`\n")
+        self.commit("maps")
+        rc, out = self.run_check()
+        self.assertEqual(rc, 1)
+        self.assertIn("`missing.md`", out)
+        for ok in ("`os.path`", "`example.com`", "`a.md`"):
+            self.assertNotIn(ok, out)
 
     def test_no_maps_exits_zero(self) -> None:
         self.write("a.txt")
