@@ -64,7 +64,8 @@ The writing rules and the budget below apply to `credentials.md` unchanged. Two 
 - **Never close a completeness gap with a count.** A count is wrong from the next commit.
 - **Anything imported or invoked across the tree appears in the map**, whatever its size. A shared primitives package belongs at any size; a directory holding one shell script does not.
 - **Where membership is a decision rather than a query, name the decision.** A list of what survives a refactor is defined by that refactor, not by a path glob.
-- **One paragraph per thought, on one line.** Do not wrap prose to fit a limit; rewrite it shorter. The repository's `MD013` setting is the limit.
+- **Write one paragraph per line by default.** Where the repository enforces a line-length limit (its `MD013` setting), break the paragraph at sentence boundaries to meet it, never mid-clause.
+  The repository's limit always wins.
 
 ## Budget
 

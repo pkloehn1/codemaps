@@ -1,5 +1,5 @@
 ---
-# The same line rule the maps are written under: one paragraph per thought, on one line.
+# The same line rule the maps are written under: one paragraph per line, broken at sentence boundaries to meet this limit.
 MD013:
   line_length: 200
   tables: false
