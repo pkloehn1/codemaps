@@ -25,16 +25,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: No private name in any tracked file
-        run: |
-          set -Eeuo pipefail
-          # The pattern is split so this file does not match itself.
-          pat='kloehn''wars'
-          if git grep -n -i -I -e "${pat}"; then
-            echo "FAIL: a private name is tracked in the files above"
-            exit 1
-          fi
-          echo "OK: no private name in tracked files"
+      - name: No private term in any tracked file (digest comparison)
+        run: python3 scripts/check_private_terms.py
 
       - name: Validate plugin and marketplace manifests
         run: |
