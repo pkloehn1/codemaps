@@ -84,7 +84,8 @@ Run as written it creates three files that describe nothing in an infrastructure
 
 ## Provenance
 
-The contract was first a section of a homelab repository's standards, and a skill copied into two repositories. The copies drifted. This repository is the one source; those repositories now link here.
+The contract was first a section of an infrastructure repository's standards, and a skill copied into two repositories.
+The copies drifted. This repository is the one source; those repositories now link here.
 
 ## License
 

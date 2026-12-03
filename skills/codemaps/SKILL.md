@@ -78,7 +78,7 @@ Multiply each count by 1.33. The method is named because two plausible estimator
 
 1500 is derived, not inherited. ECC's template says 1000, a default written for JavaScript projects.
 
-1500 was measured in kloehnwars-homelab against the survey a map replaces: 268 tracked paths under `scripts/` and 288 under `automation/roles/`.
+1500 was measured in an infrastructure repository against the survey a map replaces: 268 tracked paths under one scripts tree and 288 under one roles tree.
 
 A cap below what an honest map needs buys a wrong map at full price. There it produced seven of seventeen packages and four false counts.
 
@@ -129,7 +129,7 @@ A stack in the tree with no module here is mapped from the rules above. The gap 
 6. Lint the Markdown over the whole branch rather than the last edit, with the repository's own markdownlint config. A finding in an earlier commit survives a check scoped to the last edit.
 7. Read the diff. A refresh is a reviewed change, not a regeneration.
 
-The check for step 6, with the config path the repository keeps (`.linters/.markdownlint.yml` in the homelab repositories):
+The check for step 6, with the config path the repository keeps (for example `.linters/.markdownlint.yml`):
 
 ```bash
 npx markdownlint-cli2 --config <markdownlint config> $(git diff --name-only main...HEAD -- '*.md')
