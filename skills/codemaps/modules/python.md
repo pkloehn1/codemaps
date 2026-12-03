@@ -46,3 +46,9 @@ A package whose tests run outside the coverage floor. A directory that survives 
 ## Refresh after
 
 A package added or removed, a console script added or renamed, tests moving between `tests/` and `<pkg>/tests/`, a coverage floor added, or a dependency moving between `dependencies` and an extra.
+
+```globs
+**/__init__.py
+**/pyproject.toml
+**/coverage.toml
+```

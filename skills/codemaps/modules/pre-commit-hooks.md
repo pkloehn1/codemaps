@@ -48,3 +48,8 @@ A stage in `default_install_hook_types` nothing runs at. A configured hook that 
 ## Refresh after
 
 A hook added or removed, a hook moving between local and shared, a stage added, or `default_install_hook_types` changing.
+
+```globs
+**/.pre-commit-hooks.yaml
+**/.pre-commit-config.yaml
+```

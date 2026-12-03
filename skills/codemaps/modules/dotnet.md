@@ -45,3 +45,12 @@ A project in no solution. A `PackageVersion` with no `PackageReference`. A local
 ## Refresh after
 
 A project added or removed, a reference edge changing, a tool added to `dotnet-tools.json`, or a hook task moving between commit and push.
+
+```globs
+**/*.sln
+**/*.slnx
+**/*.csproj
+**/*.fsproj
+**/dotnet-tools.json
+**/task-runner.json
+```

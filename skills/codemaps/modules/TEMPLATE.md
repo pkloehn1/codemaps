@@ -33,3 +33,7 @@ What dead means for this stack, as states a reader can check: a thing nothing in
 ## Refresh after
 
 The structural changes in this stack that make a map stale.
+
+```globs
+<one glob per line, matching the triggers above>
+```
