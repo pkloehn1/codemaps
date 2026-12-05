@@ -42,3 +42,10 @@ A repository option the global config already sets, which silently wins over the
 ## Refresh after
 
 A manager or rule added or removed, an option moving between `renovate.json` and the global config, or a validator hook added.
+
+```globs
+**/renovate.json
+**/renovate.json5
+**/.renovaterc*
+**/config.js
+```

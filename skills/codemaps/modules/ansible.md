@@ -44,3 +44,13 @@ A role no playbook invokes. A collection nothing in the tree references. An inve
 ## Refresh after
 
 A role or playbook added or removed, an inventory group added, a collection added to or dropped from `requirements.yml`, or a Molecule scenario added.
+
+```globs
+**/roles/*/tasks/main.yml
+**/playbooks/*.yml
+**/site.yml
+**/provision-*.yml
+**/inventory/**
+**/requirements.yml
+**/molecule/*/molecule.yml
+```

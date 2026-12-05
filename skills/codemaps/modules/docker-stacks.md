@@ -43,3 +43,11 @@ A service no stack deploys. A config directory no service mounts. A network, sec
 ## Refresh after
 
 A stack or service added or removed, a config directory added, a network or secret moved to external, or a deploy path changing.
+
+```globs
+**/docker-compose.yml
+**/docker-compose.yaml
+**/compose.yml
+**/compose.yaml
+**/app-config/**
+```

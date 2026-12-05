@@ -39,3 +39,9 @@ A module no script imports. A function exported and never called. A test directo
 ## Refresh after
 
 A module added or removed, an entry script renamed, or a retirement issue closing.
+
+```globs
+**/*.ps1
+**/*.psm1
+**/*.psd1
+```

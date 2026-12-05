@@ -1,0 +1,8 @@
+---
+- id: codemaps-check
+  name: codemaps freshness
+  description: Fail on a path in docs/CODEMAPS that git does not track; list files added, deleted or renamed since the maps' last commit.
+  entry: scripts/check_codemaps.py
+  language: script
+  pass_filenames: false
+  always_run: true

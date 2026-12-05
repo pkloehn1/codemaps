@@ -41,3 +41,9 @@ A module no root calls. A provider declared with no resources. A directory under
 ## Refresh after
 
 An environment or module added or removed, a provider added, or a backend moved.
+
+```globs
+**/backend.tf
+**/providers.tf
+**/versions.tf
+```

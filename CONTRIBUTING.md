@@ -6,6 +6,7 @@ The core (`skills/codemaps/SKILL.md`) is the contract; a module adds one stack. 
 
 1. Copy `skills/codemaps/modules/TEMPLATE.md` to `skills/codemaps/modules/<stack>.md`. The name is lowercase and hyphenated, and is how a reader names the stack.
 2. Fill every section. Keep the six headings in the template's order; the core reads a module by them.
+   End Refresh after with one fenced `globs` block, one glob per line, matching the triggers its prose names; `scripts/check_codemaps.py` reads it.
 3. Write it from a real tree. Each Look for line is something you opened; each Dead state line is a state you have seen or can produce.
 4. Add one row to the Modules table in `skills/codemaps/SKILL.md`, with the same Detect patterns the module states.
 5. Lint, and check the headings, with the two commands below.

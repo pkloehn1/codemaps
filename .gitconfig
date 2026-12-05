@@ -1,4 +1,4 @@
-# Git configuration shared by the homelab repositories
+# Git configuration shared by the repositories that use these conventions
 # Addresses systematic AI code generation whitespace issues
 
 [core]
