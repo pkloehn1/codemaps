@@ -44,3 +44,9 @@ A job no rule lets run. A stage no job uses. An include at a `ref:` nothing reso
 ## Refresh after
 
 A job, stage or component added or removed, a pin moving to another file, or a variable becoming required.
+
+```globs
+**/.gitlab-ci.yml
+templates/*.yml
+templates/*/template.yml
+```

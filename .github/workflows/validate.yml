@@ -25,6 +25,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: No private term in any tracked file (digest comparison)
+        run: python3 scripts/check_private_terms.py
+
       - name: Validate plugin and marketplace manifests
         run: |
           set -Eeuo pipefail
@@ -55,7 +58,7 @@ jobs:
           [ "${fail}" -eq 0 ] && echo "OK: skills valid"
           exit "${fail}"
 
-      - name: Validate modules (six headings; Modules table lists exactly the module files)
+      - name: Validate modules (six headings, one globs block; Modules table lists exactly the module files)
         run: |
           set -Eeuo pipefail
           fail=0
@@ -64,6 +67,8 @@ jobs:
           for f in "${dir}"/modules/*.md; do
             n="$(grep -c '^## ' "${f}")"
             if [ "${n}" -ne 6 ]; then echo "FAIL ${f}: ${n} '## ' headings, expected 6"; fail=1; fi
+            g="$(grep -c '^```globs$' "${f}" || true)"
+            if [ "${g}" -ne 1 ]; then echo "FAIL ${f}: ${g} globs blocks, expected 1"; fail=1; fi
           done
           listed="$(grep -oE '\(modules/[a-z-]+\.md\)' "${dir}/SKILL.md" | tr -d '()' | sort)"
           present="$(cd "${dir}" && ls modules/*.md | grep -v '^modules/TEMPLATE\.md$' | sort)"
@@ -77,4 +82,23 @@ jobs:
 
       - name: Lint Markdown
         run: npx --yes markdownlint-cli2 --config .markdownlint.yml "**/*.md"
+
+  self-test:
+    # Windows too: the freshness check once built paths with backslashes there.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Test the freshness check
+        run: python scripts/check_codemaps.py --self-test
+
+      - name: Test the private-term check
+        run: python scripts/check_private_terms.py --self-test
 ...
